@@ -2440,8 +2440,8 @@ document.addEventListener("DOMContentLoaded",function(){
           var SITE = "https://vamsi-vineela.github.io/";
           var MAPS = "https://www.google.com/maps/search/?api=1&query=Sri%20Vasavi%20Kanyakaparameshwari%20Arya%20Vysya%20Kalyana%20Mandapam%2C%20Poduru%2C%20West%20Godavari";
           function fullMsg() {
-            if (document.documentElement.getAttribute("data-lang") === "hi") return xT("SHARE_MSG", msg) + SITE;
-            return "\uD83C\uDF38 Shubha Vivaham \uD83C\uDF38\n\nWith the blessings of our elders, we joyfully invite you and your family to the wedding of\n\n\uD83D\uDC8D Vamsi & Vineela \uD83D\uDC8D\n\n\uD83D\uDCC5 Saturday, 19 December 2026\n\uD83D\uDD58 Muhurtam: 9:12 AM\n\uD83D\uDCCD Sri Vasavi Kanyakaparameshwari Arya Vysya Kalyana Mandapam, Poduru, West Godavari\n\n\uD83D\uDC8C Open our invitation:\n" + SITE + "\n\n\uD83D\uDDFA\uFE0F Venue on Google Maps:\n" + MAPS + "\n\nYour presence and blessings will make our day complete. \uD83D\uDE4F\n\nWith love,\nVamsi & Vineela";
+            if (document.documentElement.getAttribute("data-lang") === "hi") return SITE + "\n\n" + xT("SHARE_MSG", msg);
+            return SITE + "\n\n\uD83C\uDF38 Shubha Vivaham \uD83C\uDF38\n\nWith the blessings of our elders, we joyfully invite you and your family to the wedding of\n\n\uD83D\uDC8D Vamsi & Vineela \uD83D\uDC8D\n\n\uD83D\uDCC5 Saturday, 19 December 2026\n\uD83D\uDD58 Muhurtam: 9:12 AM\n\uD83D\uDCCD Sri Vasavi Kanyakaparameshwari Arya Vysya Kalyana Mandapam, Poduru, West Godavari\n\n\uD83D\uDDFA\uFE0F Venue on Google Maps:\n" + MAPS + "\n\nYour presence and blessings will make our day complete. \uD83D\uDE4F\n\nWith love,\nVamsi & Vineela";
           }
           /* poster fetched ahead of time so the share sheet opens straight from the tap */
           var posterFile = null;
@@ -2463,13 +2463,12 @@ document.addEventListener("DOMContentLoaded",function(){
             fallback();
           }
           document.getElementById("act-share").addEventListener("click", function () {
-            sharePoster(function () {
-              if (navigator.share) { navigator.share({ text: fullMsg() }).catch(function () {}); return; }
-              if (navigator.clipboard) navigator.clipboard.writeText(fullMsg()).then(function () { say("Invitation copied. Paste it anywhere to share."); }, function () { say("Couldn't copy. Use Share on WhatsApp instead."); });
-              else say("Use Share on WhatsApp to send it.");
-            });
+            /* text with the link first: WhatsApp turns it into the tappable poster card */
+            if (navigator.share) { navigator.share({ text: fullMsg() }).catch(function () {}); return; }
+            if (navigator.clipboard) navigator.clipboard.writeText(fullMsg()).then(function () { say("Invitation copied. Paste it anywhere to share."); }, function () { say("Couldn't copy. Use Share on WhatsApp instead."); });
+            else say("Use Share on WhatsApp to send it.");
           });
-          document.getElementById("act-wa").addEventListener("click", function () { sharePoster(waText); });
+          document.getElementById("act-wa").addEventListener("click", function () { waText(); });
           document.getElementById("act-top").addEventListener("click", function () { window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
         })();
         document.querySelectorAll(".x-cal").forEach(function (btn) {
