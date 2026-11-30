@@ -2463,12 +2463,14 @@ document.addEventListener("DOMContentLoaded",function(){
             fallback();
           }
           document.getElementById("act-share").addEventListener("click", function () {
-            /* text with the link first: WhatsApp turns it into the tappable poster card */
-            if (navigator.share) { navigator.share({ text: fullMsg() }).catch(function () {}); return; }
-            if (navigator.clipboard) navigator.clipboard.writeText(fullMsg()).then(function () { say("Invitation copied. Paste it anywhere to share."); }, function () { say("Couldn't copy. Use Share on WhatsApp instead."); });
-            else say("Use Share on WhatsApp to send it.");
+            /* poster photo with the full message (link first) as its caption */
+            sharePoster(function () {
+              if (navigator.share) { navigator.share({ text: fullMsg() }).catch(function () {}); return; }
+              if (navigator.clipboard) navigator.clipboard.writeText(fullMsg()).then(function () { say("Invitation copied. Paste it anywhere to share."); }, function () { say("Couldn't copy. Use Share on WhatsApp instead."); });
+              else say("Use Share on WhatsApp to send it.");
+            });
           });
-          document.getElementById("act-wa").addEventListener("click", function () { waText(); });
+          document.getElementById("act-wa").addEventListener("click", function () { sharePoster(waText); });
           document.getElementById("act-top").addEventListener("click", function () { window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
         })();
         document.querySelectorAll(".x-cal").forEach(function (btn) {
